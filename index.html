@@ -372,6 +372,108 @@
 </style>
 </head>
 <body>
+<!-- ============ QUIZ (antes da oferta) ============ -->
+<style>
+#aq{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#F0EDE6;font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  background:radial-gradient(ellipse 80% 45% at 50% -8%,rgba(201,150,58,.22),transparent 60%),#0A0A08}
+#aq *{box-sizing:border-box}
+#aq .in{max-width:540px;margin:0 auto;padding:18px 18px 34px;min-height:100%;display:flex;flex-direction:column}
+#aq .top{display:flex;align-items:center;gap:12px}
+#aq .back{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,150,58,.35);background:rgba(201,150,58,.08);color:#E8B96A;font-size:20px;cursor:pointer;visibility:hidden;flex-shrink:0}
+#aq .back.on{visibility:visible}
+#aq .bar{flex:1;height:6px;border-radius:99px;background:rgba(201,150,58,.15);overflow:hidden}
+#aq .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c7228,#E8B96A);border-radius:99px;transition:width .4s ease}
+#aq .cnt{font-size:13px;font-weight:600;color:#C9963A;min-width:34px;text-align:right}
+#aq .tag{align-self:center;margin:26px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:#E8B96A;border:1px solid rgba(201,150,58,.42);border-radius:99px;padding:6px 12px;text-transform:uppercase}
+#aq h2{font-size:clamp(24px,6.6vw,31px);line-height:1.2;font-weight:700;text-align:center;margin:12px 0 8px;letter-spacing:-.3px}
+#aq .sub{text-align:center;color:#9A9588;font-size:15.5px;margin:0 0 22px}
+#aq .opts{display:grid;gap:12px}
+#aq .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:17px 16px;border-radius:14px;border:1.5px solid rgba(201,150,58,.22);background:#111110;color:#F0EDE6;font:600 17px/1.3 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+#aq .opt:hover{border-color:#C9963A}
+#aq .opt:active{transform:scale(.985)}
+#aq .opt.sel{border-color:#C9963A;background:rgba(201,150,58,.14)}
+#aq .opt .e{font-size:22px;width:28px;text-align:center;flex-shrink:0}
+#aq .step{animation:aqIn .35s ease}
+@keyframes aqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#aq .load{text-align:center;margin-top:60px}
+#aq .ring{width:60px;height:60px;margin:0 auto 18px;border-radius:50%;border:4px solid rgba(201,150,58,.15);border-top-color:#C9963A;animation:aqS 1s linear infinite}
+@keyframes aqS{to{transform:rotate(360deg)}}
+#aq .load p{color:#cfc8b8}
+#aq .res{margin-top:20px;border:1px solid rgba(201,150,58,.42);border-radius:20px;background:#111110;padding:22px 18px}
+#aq .res h3{font-size:23px;line-height:1.25;margin:0 0 8px;text-align:center}
+#aq .res .lead{color:#cfc8b8;font-size:15.5px;text-align:center;margin:0 0 18px}
+#aq .tl{position:relative;margin:0 0 18px;padding-left:22px;border-left:2px solid rgba(201,150,58,.35)}
+#aq .tl .s{position:relative;margin:0 0 14px}
+#aq .tl .s:last-child{margin:0}
+#aq .tl .s::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:#C9963A;box-shadow:0 0 0 4px rgba(201,150,58,.18)}
+#aq .tl b{display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#E8B96A}
+#aq .tl span{display:block;font-size:15.5px;line-height:1.45;color:#F0EDE6;margin-top:2px}
+#aq .ben{display:grid;gap:8px;margin:0 0 20px}
+#aq .ben div{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#e6e1d5}
+#aq .ben i{font-style:normal;color:#C9963A;font-weight:700}
+#aq .go{display:block;width:100%;border:0;cursor:pointer;padding:18px 16px;border-radius:12px;background:linear-gradient(180deg,#E8B96A,#9c7228);color:#120d03;font:800 18px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 14px 30px -12px rgba(201,150,58,.7)}
+#aq .note{font-size:12.5px;color:#5A5750;margin:14px 0 0;text-align:center;line-height:1.5}
+#aq .foot{margin-top:auto;padding-top:26px;text-align:center;font-size:12px;color:#5A5750}
+@media (prefers-reduced-motion:reduce){#aq .step{animation:none}}
+html.aq-lock,html.aq-lock body{overflow:hidden!important}
+</style>
+<div id="aq" role="dialog" aria-modal="true" aria-label="Quick questions"><div class="in">
+  <div class="top"><button type="button" class="back" id="aqBack" aria-label="Previous question">‹</button><div class="bar"><i id="aqBar"></i></div><div class="cnt" id="aqCnt">1/4</div></div>
+  <div id="aqBody"></div>
+  <p class="foot">4 quick questions · less than 30 seconds</p>
+</div></div>
+<script>
+(function(){
+  var Q=[
+    {q:"How soon would you like to feel the first changes?",s:"Be honest: this shapes your plan.",o:[["⚡","In the first week"],["📅","Within the first month"],["🐢","I'm in no rush"]]},
+    {q:"How do you usually feel when you wake up?",s:"Your mornings say a lot about your energy.",o:[["😴","Tired, even after sleeping"],["😐","It depends on the day"],["💪","Full of energy"]]},
+    {q:"Do you currently take zinc, magnesium or vitamin D3?",s:"Three micronutrients men over 40 are often low in.",o:[["❌","No, none of them"],["🔄","Sometimes, without a real plan"],["✅","Yes, regularly"]]},
+    {q:"Could you spare 10 minutes each morning?",s:"That's all the kick-start routine takes.",o:[["👍","Yes, easily"],["🤔","Probably, if it's simple"],["⏳","I'm not sure"]]}
+  ];
+  var A=[],i=0,root=document.documentElement,box=document.getElementById("aqBody"),bar=document.getElementById("aqBar"),cnt=document.getElementById("aqCnt"),back=document.getElementById("aqBack");
+  function px(n,o){try{if(window.fbq)fbq("trackCustom",n,o||{});}catch(e){}}
+  function draw(){
+    var q=Q[i];bar.style.width=(i/Q.length*100)+"%";cnt.textContent=(i+1)+"/"+Q.length;back.classList.toggle("on",i>0);
+    var h='<div class="step"><div style="text-align:center"><span class="tag">Before you continue</span></div><h2>'+q.q+'</h2><p class="sub">'+q.s+'</p><div class="opts">';
+    q.o.forEach(function(o,n){h+='<button type="button" class="opt'+(A[i]===n?' sel':'')+'" data-n="'+n+'"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></button>';});
+    box.innerHTML=h+'</div></div>';
+    [].forEach.call(box.querySelectorAll(".opt"),function(b){b.onclick=function(){A[i]=+b.getAttribute("data-n");b.classList.add("sel");if(i===0)px("QuizStart");setTimeout(function(){if(i<Q.length-1){i++;draw();}else load();},250);};});
+    document.getElementById("aq").scrollTop=0;
+  }
+  back.onclick=function(){if(i>0){i--;draw();}};
+  function load(){
+    bar.style.width="100%";cnt.textContent="✓";back.classList.remove("on");
+    box.innerHTML='<div class="step load"><div class="ring"></div><p id="aqL">Analyzing your answers…</p></div>';
+    setTimeout(function(){var l=document.getElementById("aqL");if(l)l.textContent="Building your first 7 days…";},1000);
+    setTimeout(result,2000);
+  }
+  function result(){
+    var fast=A[0]===0,tired=A[1]===0,noNut=A[2]!==2;
+    var h='<div class="step res"><h3>'+(fast?'You want a faster start. Here is your plan.':'Here is how the Accelerator speeds up your start.')+'</h3>'
+      +'<p class="lead">On its own, the protocol works gradually. The Accelerator concentrates the key actions into your <b>first 7 days</b>, so you can start feeling the difference sooner.</p>'
+      +'<div class="tl">'
+      +'<div class="s"><b>Days 1–7</b><span>10-minute morning kick-start: light, breathing and movement'+(tired?', made for mornings like yours.':'.')+'</span></div>'
+      +'<div class="s"><b>Weeks 1–2</b><span>Precision supplementation: zinc, magnesium and vitamin D3, with exact doses and timing'+(noNut?', so you stop guessing.':'.')+'</span></div>'
+      +'<div class="s"><b>Ongoing</b><span>5 micro-habits, under 2 minutes each, to keep the momentum going.</span></div>'
+      +'</div>'
+      +'<div class="ben">'
+      +'<div><i>✓</i><span>A faster start than the protocol alone, from week 1</span></div>'
+      +'<div><i>✓</i><span>More energy in the morning, with a routine that takes 10 minutes</span></div>'
+      +'<div><i>✓</i><span>No guesswork: exactly what to take, how much and when</span></div>'
+      +'<div><i>✓</i><span>Simple habits that fit into any schedule</span></div>'
+      +'<div><i>✓</i><span>30-day guarantee: no results, full refund</span></div>'
+      +'</div>'
+      +'<button type="button" class="go" id="aqGo">SEE MY ACCELERATOR OFFER ↓</button>'
+      +'<p class="note">Results vary from person to person. Talk to your doctor before starting any supplement, especially if you take medication.</p></div>';
+    box.innerHTML=h;document.getElementById("aqGo").onclick=finish;
+    px("QuizComplete",{fast:fast?1:0});
+  }
+  function finish(){var g=document.getElementById("aq");if(g)g.remove();root.classList.remove("aq-lock");window.scrollTo(0,0);}
+  root.classList.add("aq-lock");draw();
+})();
+</script>
+<!-- ============ FIM DO QUIZ ============ -->
+
 
 <!-- TOPBAR -->
 <div class="topbar" id="topbar">
