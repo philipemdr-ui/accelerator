@@ -369,9 +369,62 @@
   }
   .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
   .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== AVISO ANTES DA PÁGINA ===== */
+  .intro {
+    position: fixed; inset: 0; z-index: 9999; background: var(--dark);
+    display: flex; align-items: center; justify-content: center; padding: 24px 20px;
+  }
+  .intro.is-hidden { display: none; }
+  .intro-box {
+    max-width: 440px; width: 100%; text-align: center;
+    background: var(--dark2); border: 1px solid rgba(201,150,58,0.42); border-radius: 18px;
+    padding: 30px 22px 26px;
+  }
+  .intro-ic {
+    width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,150,58,0.10); color: var(--gold-light); border: 1px solid rgba(201,150,58,0.42);
+  }
+  .intro-ic svg { width: 26px; height: 26px; }
+  .intro h2 {
+    font-family: 'Playfair Display', serif; font-weight: 900; font-size: 29px; line-height: 1.2;
+    color: var(--text); margin: 0 0 14px;
+  }
+  .intro h2 em { color: var(--gold-light); font-style: italic; }
+  .intro p { color: var(--text); font-size: 16px; line-height: 1.55; margin: 0 0 12px; font-weight: 400; }
+  .intro p strong { color: var(--gold-light); font-weight: 500; }
+  .intro-btn {
+    display: block; width: 100%; margin-top: 20px; border: 0; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 18px;
+    padding: 16px; border-radius: 12px; color: #1a1305;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    box-shadow: 0 6px 18px rgba(201,150,58,0.28);
+  }
+  .intro-btn:active { transform: translateY(2px); }
+  body.intro-open { overflow: hidden; }
 </style>
 </head>
-<body>
+<body class="intro-open">
+
+<!-- ===== AVISO ANTES DA PÁGINA ===== -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="intro-box">
+    <div class="intro-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <h2 id="intro-title">You got the program that showed you <em>where your real problem was.</em></h2>
+    <p><strong>Now accelerate your results.</strong></p>
+    <p>Get your results in less time than you would without this new product.</p>
+    <p>Get it now and see much faster results.</p>
+    <button type="button" class="intro-btn" id="intro-btn">Accelerate my results &darr;</button>
+  </div>
+</div>
+<script>
+  document.getElementById('intro-btn').addEventListener('click', function(){
+    document.getElementById('intro').classList.add('is-hidden');
+    document.body.classList.remove('intro-open');
+    window.scrollTo(0, 0);
+  });
+</script>
 
 <!-- TOPBAR -->
 <div class="topbar" id="topbar">
